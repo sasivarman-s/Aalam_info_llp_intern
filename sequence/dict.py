@@ -11,9 +11,9 @@ dic = {
 # print("after updating...")
 # print(Dict)
 
-# print(dic.pop("clg"))
-# print(dic.popitem())
-# print(dic)
+print(dic.pop("clg"))
+print(dic.popitem())
+print(dic)
 
 # dic.clear()
 # print(dic)
