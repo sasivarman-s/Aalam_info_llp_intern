@@ -1,0 +1,3 @@
+python is a coding language
+it is used in AI,ML,Data science,SDE
+python is comparatively slow than java,c,c++

@@ -1,0 +1,7 @@
+     open() and close()
+     File modes (r, w, a, r+, rb, wb)
+     Reading files
+     Writing and appending to files
+     Working with CSV files
+     Working with JSON files
+     File and directory operations (os)

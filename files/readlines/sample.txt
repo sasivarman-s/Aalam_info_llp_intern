@@ -1,0 +1,3 @@
+Sasivarman is a CSE student
+He is a Full stack developer
+He knows Python,java,c,html,css,js,react.js,express,postgressQL.

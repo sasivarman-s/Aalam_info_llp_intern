@@ -1,0 +1,3 @@
+Name = "sasivarman"
+Age = 18
+clg = "MSEC"
