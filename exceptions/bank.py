@@ -31,3 +31,7 @@ while(1):
         print(e)
     except Exception as e:
         print(e)        
+    else:
+        print("process finished.")
+    finally:
+        print("______________________________________________________________________")    
