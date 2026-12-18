@@ -1,21 +1,21 @@
-class Calculator:
+class Stduent:
+    college = "Msec"          # class variable
+    department = "CSE"        # class variable
 
-    def add(self, a, b):
-        print("Addition:", a + b)
+    def __init__(self,name,roll_no):
+        self.name = name               # instance variable
+        self.roll_no = roll_no         # instance variable
 
-    def sub(self, a, b):
-        print("Subtraction:", a - b)
-
-    def mul(self, a, b):
-        print("Multiplication:", a * b)
-
-    def div(self, a, b):
-        print("Division:", a / b)
+    def printAll(self):
+        print("Name:",self.name)    
+        print("Roll number:",self.roll_no)
+        print("Department:",self.department)
+        print("College:",self.college)
 
 
-c1 = Calculator()
-
-c1.add(10, 5)
-c1.sub(10, 5)
-c1.mul(10, 5)
-c1.div(10, 5)
+c1  = Stduent("sasi",253115100)
+c1.printAll()
+c2 = Stduent("tamil",232309399)
+c2.college = "St.thomas"
+c2.department = "B.COM"
+c2.printAll()
