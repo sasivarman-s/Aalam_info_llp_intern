@@ -16,7 +16,7 @@ class puppy(Dog):
 
 d = Dog()
 d.dog()
-d.animal
+d.animal()
 c= Cat()
 c.cat()
 c.animal()

@@ -1,6 +1,6 @@
 import json
 
-data = '{"name" : "sasi" , "age" : 18}'
+data = '{"name" : "sasivarman" , "age" : 18}'
 
 with open("final.txt","w+") as f:
     d = json.loads(data)

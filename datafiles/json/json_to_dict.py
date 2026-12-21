@@ -1,7 +1,7 @@
 import json
 
 try:
-    data = '{"name" : "sasi" , "age" , 18 ,  "marks" : [10,20,30]}'
+    data = '{"name" : "sasi" , "age" : 18 ,  "marks" : [10,20,30]}'
     d = json.loads(data)
     print(d)
     print(type(d["name"]))
