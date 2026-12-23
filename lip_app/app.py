@@ -40,7 +40,7 @@ while(True):
                 print("---------------------------------------------")
                 print("Book added:",b," count of book:",books[b])
                 print("---------------------------------------------")  
-                
+
             else:
                 books[b] = 1
 
@@ -60,4 +60,49 @@ while(True):
                 print("-------------------------------------------")
                 print("new book added:",b," count:",books[b])
                 print("-------------------------------------------")
-            
+
+        case 2:
+              print("the books available in stock.")
+
+              try:
+                with open("data.txt","r+") as f:
+                    stocks = f.read()
+                    print(stocks)
+              except FileNotFoundError : 
+                   print("File not found.")
+              except FileExistsError : 
+                   print("file doesn't error.")
+              except JSONDecodeError:
+                   print("JSON code error.")   
+              except Exception:
+                   print("something went wrong.")                 
+
+              b= input("Enter the want to take:")
+              if b in books.keys(): 
+                   if books[b] == 0:
+                        print("-------------------------------------------")
+                        print("Book:",b," is out of stock.")
+                        print("-------------------------------------------")
+                   else :
+                        books[b] = books[b] -1
+
+                        try:
+                            with open("data.txt" , "w+") as f:
+                                dict2str = dumps(books)
+                                f.write(dict2str)
+                        except FileNotFoundError :
+                            print("file not found.")        
+                        except FileExistsError:
+                            print("file doesn't exist.")
+                        except  JSONDecodeError:
+                            print("JSON code error.")   
+                        except Exception:
+                            print("something went wrong.") 
+
+                        print("-----------------------------------------------")
+                        print("the book ",b," is taken from stock.")
+                        print("-----------------------------------------------") 
+              else:
+                   print("---------------------------------------------------------")
+                   print("The book ",b," is not available now.")
+                   print("---------------------------------------------------------")                    

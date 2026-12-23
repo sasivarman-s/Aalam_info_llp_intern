@@ -1,1 +1,1 @@
-{"OS": 3, "DBMS": 4, "DSA": 4, "OOPs": 4, "AIML": 4}
+{"OS": 0, "DBMS": 3, "DSA": 6, "OOPs": 4, "AIML": 3}
