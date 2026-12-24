@@ -1,12 +1,11 @@
-from json import loads,dump,loads,dumps,JSONDecodeError
+from json import loads,dumps,JSONDecodeError
+from os import remove
 
-books = {
-    "os" : 3,
-    "dbms" : 4,
-    "dsa" : 4,
-    "oops" : 3,
-    "aiml" : 3
-}
+books = {}
+
+"""Cred contains  Author, description, edition as list[]"""
+"""[Author:[]  ||  description :[]   ||   edition:[]"""
+cred = {}
 
 while(True):
     print("Choose an option.")
@@ -20,11 +19,15 @@ while(True):
             ch = int(input("Enter choice: "))
             break
         except ValueError :
-             print("----- please enter a valid integer -----")
+             print("-------- please enter a valid integer --------")
         except Exception :
              print("something wrong on user input.")     
             
     if(ch==-1):
+        remove("data.txt")
+        print("___________________________________")
+        print("all data deleted and exited...")
+        print("___________________________________")
         break
 
     match ch:
@@ -47,13 +50,19 @@ while(True):
                 except Exception:
                     print("something went wrong.") 
 
-                print("---------------------------------------------")
+                print("-------------------------------------------------------------------------------------")
                 print("Book added:",b," count of book:",books[b])
-                print("---------------------------------------------")  
+                print(f"Details: Author:{cred[b][0]} | Description:{cred[b][1]} | Edition:{cred[b][2]}")
+                print("-------------------------------------------------------------------------------------")  
 
             else:
+                athr = input("Enter author: ")
+                dsption = input("Enter description: ")
+                etion = input("enter the edition: ")
                 books[b] = 1
-
+                lst = [athr,dsption,etion]
+                cred[b] = lst
+                
                 try:
                     with open("data.txt" , "w+") as f:
                         dict2str = dumps(books)
@@ -67,9 +76,10 @@ while(True):
                 except Exception:
                         print("something went wrong.")
 
-                print("-------------------------------------------")
+                print("----------------------------------------------------------------------------------")
                 print("new book added:",b," count:",books[b])
-                print("-------------------------------------------")
+                print(f"Details: Author:{cred[b][0]} | Description:{cred[b][1]} | Edition:{cred[b][2]}")
+                print("----------------------------------------------------------------------------------")
 
         case 2:
               print("the books available in stock.")
@@ -91,9 +101,9 @@ while(True):
               b = b.lower()
               if b in books.keys(): 
                    if books[b] == 0:
-                        print("-------------------------------------------")
+                        print("-------------------------------------------------------------------------")
                         print("Book:",b," is out of stock.")
-                        print("-------------------------------------------")
+                        print("-------------------------------------------------------------------------")
                    else :
                         books[b] = books[b] -1
 
@@ -110,17 +120,16 @@ while(True):
                         except Exception:
                             print("something went wrong.") 
 
-                        print("-----------------------------------------------")
+                        print("----------------------------------------------------------------------------------")
                         print("the book ",b," is taken from stock.")
-                        print("-----------------------------------------------") 
+                        print(f"Details: Author:{cred[b][0]} | Description:{cred[b][1]} | Edition:{cred[b][2]}")
+                        print("----------------------------------------------------------------------------------") 
               else:
                    print("---------------------------------------------------------")
                    print("The book ",b," is not available now.")
                    print("---------------------------------------------------------")
 
         case 3:
-            b = input("enter the book field:")
-            b = b.lower()
             try:
                 with open("data.txt","r+") as f:
                     data = f.read()
@@ -133,9 +142,14 @@ while(True):
             except JSONDecodeError:
                  print("JSON code error.") 
             except Exception:
-                 print("something went wrong.")                      
+                 print("something went wrong.")  
+
+            b = input("enter the book field:")
+            b = b.lower()
+
             if b in books.keys():
                 del books[b]
+                del cred[b]
                 try:
                      with open("data.txt","w+") as f:
                           data = dumps(books)
@@ -149,10 +163,10 @@ while(True):
                 except Exception:
                      print("something went error.")
 
-                print("------------------------------------------")
-                print("book field deleted successfully.")
-                print("------------------------------------------")                               
+                print("-----------------------------------------------------")
+                print("book field and its' details deleted successfully.")
+                print("-----------------------------------------------------")                               
             else:
-                print("-------------------------------------------")
+                print("--------------------------------------------------")
                 print("book field not exist in database.")    
-                print("-------------------------------------------")
+                print("--------------------------------------------------")
