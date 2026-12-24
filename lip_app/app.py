@@ -7,27 +7,41 @@ books = {}
 """[Author:[]  ||  description :[]   ||   edition:[]"""
 cred = {}
 
+print("------------------ SV LIBRARY ADMIN PANEL 📖📚 -------------------")
+print("Here you can manage the library's Database such as add,take,delete abd view.")
+
 while(True):
     print("Choose an option.")
-    print("press -1 to exit.")
+    print("press 0 or less than 0 to exit.")
     print("1.Add a book.")
     print("2.take a book.")
     print("3.delete a book field.")
+    print("4.view all books details on database.")
 
     while True:
         try: 
             ch = int(input("Enter choice: "))
+
+            if(ch>4):
+                 raise ValueError()
+            
             break
         except ValueError :
-             print("-------- please enter a valid integer --------")
+             print("-------- please enter a valid numerical option (1 to 3) --------")
         except Exception :
              print("something wrong on user input.")     
             
-    if(ch==-1):
-        remove("data.txt")
+    if(ch<=0):
+        try:
+            remove("data.txt")
+        except FileNotFoundError:
+            print("file not found.")
+        except Exception :
+            print("something went wrong on file deletion.")         
+        print("___________________________________")
+        print("      THANKS FOR USING❤️")
         print("___________________________________")
         print("all data deleted and exited...")
-        print("___________________________________")
         break
 
     match ch:
@@ -170,3 +184,17 @@ while(True):
                 print("--------------------------------------------------")
                 print("book field not exist in database.")    
                 print("--------------------------------------------------")
+
+        case 4:
+              try:
+                print("All books available on Database as follows,")
+                for b in books.keys():
+                    print("-----------------------------------")
+                    print("Book:",b)
+                    print("Author:",cred[b][0])
+                    print("Description:",cred[b][1])
+                    print("Edition:",cred[b][2])
+                    print("-----------------------------------")
+              except Exception:
+                   print("something went wrong on DB view.")      
+                   
